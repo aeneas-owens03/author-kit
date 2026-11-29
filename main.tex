@@ -3,7 +3,7 @@
 \documentclass[10pt,twocolumn,letterpaper]{article}
 
 %%%%%%%%% PAPER TYPE  - PLEASE UPDATE FOR FINAL VERSION
-% \usepackage{cvpr}              % To produce the CAMERA-READY version
+\usepackage{cvpr}              % To produce the CAMERA-READY version
 \usepackage[review]{cvpr}      % To produce the REVIEW version
 % \usepackage[pagenumbers]{cvpr} % To force page numbers, e.g. for an arXiv version
 
@@ -21,31 +21,90 @@
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
 
 \def\confName{CVPR}
-\def\confYear{2027}
+\def\confYear{2026}
 
 %%%%%%%%% TITLE - PLEASE UPDATE
 \title{\LaTeX\ Author Guidelines for \confName~Proceedings}
 
 %%%%%%%%% AUTHORS - PLEASE UPDATE
-\author{First Author\\
-Institution1\\
+\author{Aeneas Owens\\
+University of North Carolina at Charlotte\\
 Institution1 address\\
-{\tt\small firstauthor@i1.org}
+{\tt\small aeneas.owens03@gmail.com}
 % For a paper whose authors are all at the same institution,
 % omit the following lines up until the closing ``}''.
 % Additional authors and addresses can be added with ``\and'',
 % just like the second author.
 % To save space, use either the email address or home page, not both
-\and
-Second Author\\
-Institution2\\
-First line of institution2 address\\
-{\tt\small secondauthor@i2.org}
+%%\and
+%%Second Author\\
+%%Institution2\\
+%%First line of institution2 address\\
+%%{\tt\small secondauthor@i2.org}
 }
 
 \begin{document}
 \maketitle
-\input{fig/teaser}
+\section{Motivation and Project Change}
+At the beginning of the semester, I wanted to create a model that could detect
+mouth and jaw movements and accurately predict speech without audio input.
+After realizing how difficult that would be, I decided to change my project to
+keep the scope realistic. I have decided to create a model that can detect
+different facial expressions. This will be a classification model trained on
+images of labeled facial expressions, and it will use facial detection and
+tracking.
+
+I think this is an interesting project because I am very curious about how well
+I can train a model to classify different facial expressions. In addition, I
+want to measure which facial expressions the mouth region contributes to the
+most. I still want to incorporate my mouth detector, and I feel this is a good
+way to analyze the dataset by isolating different features of the face.
+
+\section{Datasets}
+\subsection{Mouth Detector}
+The first dataset is the Wider Facial Landmarks in-the-Wild (WFLW) dataset. It
+consists of 7,500 training faces, each annotated with 98 landmarks. The lip
+landmarks are used to define a bounding box around the mouth. These annotations
+are used only to train the mouth detector.
+
+\subsection{FER2013 (Expression Classifier)}
+The second dataset is FER2013, which consists of about 35,900 grayscale images,
+each labeled with one of 7 classes. The classes are the facial expressions
+\emph{angry}, \emph{disgust}, \emph{fear}, \emph{happy}, \emph{neutral},
+\emph{sad}, and \emph{surprise}. This dataset is used to train the facial
+expression classifier.
+
+\section{Method}
+
+The method I plan to use is a convolutional neural network (CNN) trained to
+detect the mouth region of the face. To answer the question of how much the
+mouth contributes to facial expression recognition, I will run my mouth
+detector over the FER2013 dataset and use the cropped mouth images to feed the
+expression classifier.
+
+I hypothesize that for expressions like happiness and surprise, the mouth
+contributes a lot, while for anger and neutral faces the classifier may depend
+more on other facial features or on the whole face.
+
+\section{Evaluation}
+
+To evaluate the mouth detector, I will use Intersection over Union (IoU), since
+the model is a four-value box regressor that should place a box around the
+mouth:
+\begin{equation}
+  \mathrm{IoU} = \frac{|A \cap B|}{|A \cup B|},
+\end{equation}
+where $A$ is the predicted box and $B$ is the ground-truth box.
+
+For the facial expression classifier, I will record the overall accuracy as
+well as the accuracy per emotion. I will use confusion matrices to show which
+expressions are classified with the highest accuracy when the model is trained
+on the full face versus when it is trained on the mouth region alone.
+
+\section{Live Demo}
+
+I want to create a live demo of the model using a preexisting face detector to
+track my face, and observe how well the model performs on my own webcam feed.
 \input{sec/0_abstract}    
 \input{sec/1_intro}
 \input{sec/2_formatting}
